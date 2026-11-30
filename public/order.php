@@ -564,7 +564,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
             if (response.status === 401) {
 
-
                 ordersTable.innerHTML = `
                     <tr>
                         <td colspan="6" class="text-center">

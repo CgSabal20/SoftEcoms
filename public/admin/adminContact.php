@@ -1,6 +1,7 @@
 
 <?php
 session_start();
+require_once __DIR__ . '/includes/guard.php';
 
 $pageClass = "Admin-contact";
 include_once __DIR__ . "/includes/header.php";
