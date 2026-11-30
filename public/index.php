@@ -300,7 +300,7 @@ function sweetProductImage($imageName)
         </div>
 
         <div class="text-center mt-4">
-            <a href="/SoftEcoms/public/products.php" class="btn2">
+            <a href="https://www.facebook.com/cg.sabal" class="btn2">
                 See More
             </a>
         </div>

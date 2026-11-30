@@ -28,7 +28,7 @@
         <p>hello@sweetclaire.com</p>
         <p>+63 912 345 6789</p>
         <div class="footer-social d-flex mt-3">
-          <a href="#" aria-label="Facebook">FB</a>
+          <a href="https://www.facebook.com/cg.sabal" aria-label="Facebook">FB</a>
           <a href="#" aria-label="Instagram">IG</a>
           <a href="#" aria-label="Twitter">X</a>
         </div>
