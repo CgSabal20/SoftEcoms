@@ -7,9 +7,7 @@ class Cart {
     this.VAT_RATE = 0.12;
   }
 
-  // ==========================================
-  // ADD PRODUCT TO CART
-  // ==========================================
+
 
   async addProduct(userId, productUUID, quantity) {
     const parsedUserId = Number(userId);
@@ -121,9 +119,7 @@ class Cart {
     }
   }
 
-  // ==========================================
-  // GET CUSTOMER CART
-  // ==========================================
+
 
   async getCart(userId) {
     const parsedUserId = Number(userId);
@@ -160,9 +156,7 @@ class Cart {
     return rows;
   }
 
-  // ==========================================
-  // UPDATE CART QUANTITY
-  // ==========================================
+
 
   async updateQuantity(userId, cartID, quantity) {
     const parsedUserId = Number(userId);
@@ -186,7 +180,7 @@ class Cart {
     try {
       await connection.beginTransaction();
 
-      // Find the customer's cart item.
+
       const [cartItems] = await connection.execute(
         `SELECT product_id
          FROM cart
@@ -200,7 +194,7 @@ class Cart {
         throw new Error("Cart item not found.");
       }
 
-      // Lock the product before checking its stock.
+
       const [products] = await connection.execute(
         `SELECT productName, stock
          FROM product_item
@@ -250,9 +244,6 @@ class Cart {
     }
   }
 
-  // ==========================================
-  // REMOVE PRODUCT FROM CART
-  // ==========================================
 
   async removeProduct(userId, cartID) {
     const parsedUserId = Number(userId);
@@ -276,9 +267,6 @@ class Cart {
     return result.affectedRows > 0;
   }
 
-  // ==========================================
-  // CLEAR CUSTOMER CART
-  // ==========================================
 
   async clearCart(userId) {
     const parsedUserId = Number(userId);
@@ -296,9 +284,6 @@ class Cart {
     return result.affectedRows;
   }
 
-  // ==========================================
-  // GET CART ITEM COUNT
-  // ==========================================
 
   async getCartCount(userId) {
     const parsedUserId = Number(userId);
@@ -317,9 +302,6 @@ class Cart {
     return Number(rows[0].totalItems);
   }
 
-  // ==========================================
-  // SUBTOTAL
-  // ==========================================
 
   async subtotal(userId, cartIDs = null) {
     const parsedUserId = Number(userId);
@@ -367,9 +349,7 @@ class Cart {
     return Number(rows[0].subtotal);
   }
 
-  // ==========================================
-  // TAX
-  // ==========================================
+
 
   async tax(userId, cartIDs = null) {
     const subtotalAmount = await this.subtotal(userId, cartIDs);
@@ -377,9 +357,6 @@ class Cart {
     return Math.round(subtotalAmount * this.VAT_RATE * 100) / 100;
   }
 
-  // ==========================================
-  // TOTAL
-  // ==========================================
 
   async Total(userId, cartIDs = null) {
     const subtotalAmount = await this.subtotal(userId, cartIDs);
@@ -389,9 +366,7 @@ class Cart {
     return Math.round((subtotalAmount + taxAmount) * 100) / 100;
   }
 
-  // ==========================================
-  // GET CART TOTAL
-  // ==========================================
+  
 
   async getCartTotal(userId) {
     return await this.subtotal(userId);

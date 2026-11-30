@@ -6,7 +6,7 @@ include_once __DIR__ . '/../includes/header.php';
 include_once __DIR__ . '/../includes/topbar.php';
 ?>
 
-<link rel="stylesheet" href="assets/css/checkout.css">
+<link rel="stylesheet" href="../assets/css/checkout.css">
 
 <div class="confirmation-container">
 

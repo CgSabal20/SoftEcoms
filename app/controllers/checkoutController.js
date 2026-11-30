@@ -438,8 +438,6 @@ class CheckoutController {
         }
       }
 
-      // 15. DELETE ONLY PURCHASED PRODUCTS FROM CART
-
       await connection.execute(
         `DELETE FROM cart
          WHERE user_id = ?
@@ -447,14 +445,7 @@ class CheckoutController {
         [userId, ...uniqueCartIDs],
       );
 
-      // 16. COMMIT TRANSACTION
-
-      // The order, order items, stock deductions, and cart deletion
-      // are committed together. If any step fails, everything rolls back.
-
       await connection.commit();
-
-      // 17. RETURN RECEIPT INFORMATION
 
       const orderDate = new Date().toLocaleString("en-PH", {
         timeZone: "Asia/Manila",

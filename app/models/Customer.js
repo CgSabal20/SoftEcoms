@@ -7,9 +7,7 @@ class Customer extends User {
     this.cart = new Cart(db);
   }
 
-  // ==========================================
   // ADD PRODUCT TO CART
-  // ==========================================
 
   async addToCart(userId, productUUID, quantity) {
     const parsedUserId = Number(userId);
@@ -31,9 +29,7 @@ class Customer extends User {
     return this.cart.addProduct(parsedUserId, cleanUUID, parsedQuantity);
   }
 
-  // ==========================================
   // MANAGE CUSTOMER PROFILE
-  // ==========================================
 
   async manageProfile(userId) {
     const [rows] = await this.db.execute(
@@ -60,9 +56,7 @@ class Customer extends User {
     return rows[0] || null;
   }
 
-  // ==========================================
   // EDIT CUSTOMER PROFILE
-  // ==========================================
 
   async editProfile(userId, profile) {
     const { firstName, lastName, middleName, contact, street, barangay, city } =
@@ -105,10 +99,7 @@ class Customer extends User {
     return result.affectedRows > 0;
   }
 
-  // ==========================================
   // GET CUSTOMER ORDER HISTORY
-  // INCLUDING CANCELLATION REQUEST STATUS
-  // ==========================================
 
   async getOrderHistory(userId) {
     const parsedUserId = Number(userId);
@@ -140,10 +131,6 @@ class Customer extends User {
     return rows;
   }
 
-  // ==========================================
-  // REQUEST ORDER CANCELLATION
-  // ==========================================
-
   async requestCancellation(userId, orderUUID, reason) {
     const parsedUserId = Number(userId);
     const cleanUUID = String(orderUUID || "").trim();
@@ -170,7 +157,6 @@ class Customer extends User {
     try {
       await connection.beginTransaction();
 
-      // Lock the customer's order while processing the request.
       const [orderRows] = await connection.execute(
         `SELECT id, uuid, status
          FROM orders
@@ -190,7 +176,6 @@ class Customer extends User {
         .toLowerCase()
         .trim();
 
-      // Only these order statuses can be cancelled.
       const allowedStatuses = ["pending", "processing"];
 
       if (!allowedStatuses.includes(orderStatus)) {
@@ -199,7 +184,6 @@ class Customer extends User {
         );
       }
 
-      // Prevent duplicate cancellation requests.
       const [existingRequests] = await connection.execute(
         `SELECT id, status
          FROM cancellation_requests
@@ -230,7 +214,6 @@ class Customer extends User {
         throw new Error("A cancellation request already exists.");
       }
 
-      // Save the request without changing the order status.
       const [result] = await connection.execute(
         `INSERT INTO cancellation_requests (
             order_id,
@@ -256,7 +239,6 @@ class Customer extends User {
     } catch (error) {
       await connection.rollback();
 
-      // Handle the unique constraint as a duplicate request.
       if (error.code === "ER_DUP_ENTRY") {
         throw new Error(
           "A cancellation request already exists for this order.",
@@ -268,10 +250,6 @@ class Customer extends User {
       connection.release();
     }
   }
-
-  // ==========================================
-  // GET SPECIFIC CUSTOMER RECEIPT
-  // ==========================================
 
   async getOrderReceipt(userId, orderUUID) {
     const parsedUserId = Number(userId);
